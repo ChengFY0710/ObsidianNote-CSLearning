@@ -1,0 +1,33 @@
+{
+	"nodes":[
+		{"id":"8fb9f0be0206f7fb","type":"text","text":"排序","x":-40,"y":-20,"width":82,"height":60,"color":"4"},
+		{"id":"3ecd597a80d26946","type":"text","text":"01 排序的定义","x":974,"y":-1712,"width":161,"height":60},
+		{"id":"1cb84950a18d19dc","type":"file","file":"Data_Structure-Learning/9-排序/01-排序的基本概念.md","x":320,"y":-1885,"width":400,"height":400,"color":"3"},
+		{"id":"14ed3b67394c6d07","type":"text","text":"**稳定性**：若关键字相等的记录，排序前后**相对次序保持不变**，称该排序方法是**稳定的**，否则**不稳定**。\n>[!tip]\n>排序后若只需关键字有序，稳定性无所谓；若要保留**原有次序信息**（如先按姓名，再按成绩排序），就必须用**稳定排序**。","x":1253,"y":-1920,"width":645,"height":235},
+		{"id":"fbd88762f657bda1","type":"text","text":"+ **内部排序**：待排记录**全部**能**放入内存**，排序全过程在内存中进行。本章讨论的都是内部排序。\n+ **外部排序**：记录太多内存一次放不下，需要**内外存交换数据**，常用**多路归并排序**。","x":1253,"y":-1599,"width":505,"height":155},
+		{"id":"5a16b920203af285","type":"file","file":"Data_Structure-Learning/9-排序/02-插入排序.md","x":320,"y":-653,"width":400,"height":400,"color":"3"},
+		{"id":"f9cb3ec2ca5b0d04","type":"text","text":"希尔排序（**不稳定**）","x":927,"y":-50,"width":208,"height":60},
+		{"id":"4bf38c51e9560f90","type":"text","text":"表插入排序","x":927,"y":-283,"width":136,"height":60},
+		{"id":"467355b823f59934","type":"text","text":"2-路插入排序","x":927,"y":-483,"width":156,"height":60},
+		{"id":"5bd38f009713bc13","type":"text","text":"折半插入排序","x":920,"y":-713,"width":154,"height":60},
+		{"id":"06fec3a1d31cf137","type":"text","text":"直接插入排序","x":920,"y":-937,"width":154,"height":60},
+		{"id":"b83ea16768e6468d","type":"text","text":"```cpp\nvoid InsetSort(SqList &L){\n\tfor(int i=2; i<=L.length; i++){\n\t\tif(L.r[i].key < L.r[i-1].key){\n\t\t\tL.r[0] = L.r[i];\n\t\t\tint j = i-1;\n\t\t\twhile(L.r[0].key < L.r[j].key){\n\t\t\t\tL.r[j+1] = L.r[j];\n\t\t\t\tj--;\n\t\t\t}\n\t\t\tL.r[j+1] = L.r[0];\n\t\t}\n\t}\n}\n```","x":1272,"y":-1341,"width":467,"height":362},
+		{"id":"67f65b7127b978b2","type":"text","text":"插入位置的查找改用**折半查找**。\n```cpp\nvoid BInsertSort(SqList &L){\n\tfor(int i=2; i<=L.length; i++){\n\t\tL.r[0] = L.r[i];\n\t\tint low = 1, high = i-1;\n\t\twhile(low <= high){\n\t\t\tint mid = (low + high) / 2;\n\t\t\tif(L.r[0].key < L.r[mid].key) high = mid - 1;\n\t\t\telse low = mid + 1;\n\t\t}\n\t\tfor(int j=i-1; j>=high+1; j--)\n\t\t\tL.r[j+1] = L.r[j];\n\t\tL.r[high+1] = L.r[0];\n\t}\n}\n```","x":1272,"y":-937,"width":568,"height":437},
+		{"id":"d561a1d55ce3ff30","type":"text","text":"以第一个记录为**基准**，另设辅助数组视为**循环向量**。","x":1272,"y":-364,"width":568,"height":344}
+	],
+	"edges":[
+		{"id":"333e1de331fe264f","fromNode":"8fb9f0be0206f7fb","fromSide":"right","toNode":"1cb84950a18d19dc","toSide":"left"},
+		{"id":"4bd3809cb903fb8d","fromNode":"1cb84950a18d19dc","fromSide":"right","toNode":"3ecd597a80d26946","toSide":"left"},
+		{"id":"9d355786f42f87a7","fromNode":"3ecd597a80d26946","fromSide":"right","toNode":"14ed3b67394c6d07","toSide":"left"},
+		{"id":"e9e04b618ed6acdf","fromNode":"3ecd597a80d26946","fromSide":"right","toNode":"fbd88762f657bda1","toSide":"left"},
+		{"id":"cb591a418ca10b67","fromNode":"8fb9f0be0206f7fb","fromSide":"right","toNode":"5a16b920203af285","toSide":"left"},
+		{"id":"7ee7e20b6dd225e8","fromNode":"5a16b920203af285","fromSide":"right","toNode":"06fec3a1d31cf137","toSide":"left"},
+		{"id":"441939ff0d72ca42","fromNode":"5a16b920203af285","fromSide":"right","toNode":"5bd38f009713bc13","toSide":"left"},
+		{"id":"a766f04059f23214","fromNode":"5a16b920203af285","fromSide":"right","toNode":"467355b823f59934","toSide":"left"},
+		{"id":"f08a205c7e713619","fromNode":"5a16b920203af285","fromSide":"right","toNode":"4bf38c51e9560f90","toSide":"left"},
+		{"id":"0c4ed725bcd8f194","fromNode":"5a16b920203af285","fromSide":"right","toNode":"f9cb3ec2ca5b0d04","toSide":"left"},
+		{"id":"6725b853218499bb","fromNode":"06fec3a1d31cf137","fromSide":"right","toNode":"b83ea16768e6468d","toSide":"left"},
+		{"id":"7ed061f99e0cae34","fromNode":"5bd38f009713bc13","fromSide":"right","toNode":"67f65b7127b978b2","toSide":"left"},
+		{"id":"1b0363328678301b","fromNode":"467355b823f59934","fromSide":"right","toNode":"d561a1d55ce3ff30","toSide":"left"}
+	]
+}
